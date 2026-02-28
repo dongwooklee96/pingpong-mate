@@ -1,36 +1,93 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
   <head>
     <meta charset="UTF-8" />
-    <title>Reachy Mini example app template</title>
+    <title>Reachy Mini – Ping Pong</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="stylesheet" href="/static/style.css" />
+    <link rel="stylesheet" href="/static/style.css?v=4" />
   </head>
-
   <body>
-    <h1>Reachy Mini – Control Panel</h1>
 
-    <div style="margin-bottom: 20px">
-      <h2>Camera Feed</h2>
-      <img
-        id="camera-stream"
-        src="/video_feed"
-        width="480"
-        style="border: 2px solid #ccc; border-radius: 8px"
-        alt="Camera Stream"
-      />
+    <!-- 헤더 -->
+    <header>
+      <span class="header-icon">🏓</span>
+      Reachy Mini — Ping Pong Commentator
+    </header>
+
+    <!-- 설정 패널 -->
+    <div id="config-panel" class="card config-card">
+      <h2 class="section-title">게임 설정</h2>
+
+      <div class="field-row">
+        <label>선수 1 이름</label>
+        <input id="p1-name" type="text" value="Player 1" />
+      </div>
+      <div class="field-row">
+        <label>선수 2 이름</label>
+        <input id="p2-name" type="text" value="Player 2" />
+      </div>
+      <div class="field-row">
+        <label>세트 수</label>
+        <select id="sets-to-win">
+          <option value="2">3세트 (2세트 선취)</option>
+          <option value="3">5세트 (3세트 선취)</option>
+          <option value="4">7세트 (4세트 선취)</option>
+        </select>
+      </div>
+      <div class="field-row">
+        <label>세트당 포인트</label>
+        <select id="points-per-set">
+          <option value="11" selected>11점</option>
+          <option value="21">21점</option>
+        </select>
+      </div>
+
+      <button class="btn-primary" onclick="startGame()">게임 시작</button>
     </div>
 
-    <div id="controls">
-      <label style="display: flex; align-items: center; gap: 8px">
-        <input type="checkbox" id="antenna-checkbox" checked />
-        Antennas
-      </label>
+    <!-- 경기 화면 -->
+    <div id="game-view" class="game-view">
 
-      <button id="sound-btn">Play Sound</button>
+      <!-- 좌측: 선수 1 -->
+      <div class="score-panel">
+        <div class="player-label">선수 1</div>
+        <div class="player-name" id="sb-p1-name">Player 1</div>
+        <div class="points" id="sb-p1-points">0</div>
+        <div class="sets-label">세트</div>
+        <div class="sets" id="sb-p1-sets">0</div>
+        <button class="btn-point" onclick="addPoint(1)">+1</button>
+      </div>
+
+      <!-- 중앙: 영상 + 세트 정보 -->
+      <div class="center-col">
+        <div class="toolbar">
+          <span class="set-label" id="set-label">1세트</span>
+          <div id="set-history" class="set-history"></div>
+          <div class="toolbar-actions">
+            <button class="btn-sm" onclick="resetGame()">초기화</button>
+            <button class="btn-sm" onclick="showConfig()">설정</button>
+          </div>
+        </div>
+
+        <div id="winner-banner" class="winner-banner hidden">🏆 승리!</div>
+
+        <div class="video-wrap">
+          <img id="camera-stream" src="/video_feed" alt="Camera Stream" />
+        </div>
+      </div>
+
+      <!-- 우측: 선수 2 -->
+      <div class="score-panel">
+        <div class="player-label">선수 2</div>
+        <div class="player-name" id="sb-p2-name">Player 2</div>
+        <div class="points" id="sb-p2-points">0</div>
+        <div class="sets-label">세트</div>
+        <div class="sets" id="sb-p2-sets">0</div>
+        <button class="btn-point" onclick="addPoint(2)">+1</button>
+      </div>
+
     </div>
 
-    <div id="status">Antennas status: running</div>
     <script src="/static/main.js"></script>
   </body>
 </html>
