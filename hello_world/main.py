@@ -59,16 +59,23 @@ class HelloWorld(ReachyMiniApp):
                 dummy_event_index += 1
                 last_dummy_time = t
 
-            # 고개 움직임 제거: 정면 고정
-            head_pose = create_head_pose(yaw=0.0, degrees=True)
-
-            if state.antennas_enabled:
-                amp_deg = 25.0
-                # 안테나 움직임 속도도 느리게 조절 (0.1 Hz)
-                a = amp_deg * np.sin(2.0 * np.pi * 0.1 * t)
-                antennas_deg = np.array([a, -a])
+            if commentator.is_commenting:
+                # 해설 중: 고개 끄덕임 + 더듬이
+                pitch = 5.0 * np.sin(2.0 * np.pi * 1.2 * t)
+                yaw = 4.0 * np.sin(2.0 * np.pi * 0.6 * t)
+                head_pose = create_head_pose(yaw=yaw, pitch=pitch, degrees=True)
+                amp_deg = 30.0
+                a = amp_deg * np.sin(2.0 * np.pi * 1.5 * t)
+                antennas_deg = np.array([a, a])
             else:
-                antennas_deg = np.array([0.0, 0.0])
+                # 평상시: 정면 고정 + 느린 더듬이
+                head_pose = create_head_pose(yaw=0.0, degrees=True)
+                if state.antennas_enabled:
+                    amp_deg = 25.0
+                    a = amp_deg * np.sin(2.0 * np.pi * 0.1 * t)
+                    antennas_deg = np.array([a, -a])
+                else:
+                    antennas_deg = np.array([0.0, 0.0])
 
             if state.sound_play_requested:
                 print("Playing sound...")

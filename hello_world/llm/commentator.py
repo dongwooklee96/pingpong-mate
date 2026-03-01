@@ -56,6 +56,7 @@ class MatchCommentator:
     def __init__(self):
         self.event_queue = queue.Queue()
         self.is_running = True
+        self.is_commenting = False
         self.reachy = None
         self.thread = threading.Thread(target=self._commentary_loop)
         self.thread.start()
@@ -84,6 +85,7 @@ class MatchCommentator:
                 print(f"Commentator Error: {e}")
 
     def _generate_commentary(self, events):
+        self.is_commenting = True
         print("\n" + "=" * 50)
 
         if not claude:
@@ -91,6 +93,8 @@ class MatchCommentator:
             for ev in events:
                 print(f"   - {ev['type']} -> {ev['details']}")
             print("=" * 50 + "\n")
+            time.sleep(3)
+            self.is_commenting = False
             return
 
         try:
@@ -155,6 +159,7 @@ class MatchCommentator:
             print(f"🎙️ [API 오류]: {e}")
 
         print("=" * 50 + "\n")
+        self.is_commenting = False
 
     def stop(self):
         self.is_running = False
